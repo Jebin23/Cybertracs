@@ -1,0 +1,6 @@
+{
+  "name": "Cybertracs - IT & Cybersecurity Advisory",
+  "description": "Transforming IT infrastructure and fortifying cyber resilience with expert advisory, cutting-edge research, and managed security services.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
