@@ -358,9 +358,11 @@ export function HomeView({ onNavigate, onOpenServiceModal }: HomeViewProps) {
                           />
                           <div className="absolute inset-0 bg-linear-to-t from-slate-950/65 via-slate-950/10 to-transparent" />
                           <div className="absolute inset-0 cyber-grid opacity-10" />
-                          <span className="relative mt-2 text-[10px] font-mono font-medium text-orange-400 bg-orange-950/60 px-2 py-0.5 rounded border border-orange-900/50">
-                            {item.badge}
-                          </span>
+                          {item.badge && (
+                            <span className="relative mt-2 text-[10px] font-mono font-medium text-orange-400 bg-orange-950/60 px-2 py-0.5 rounded border border-orange-900/50">
+                              {item.badge}
+                            </span>
+                          )}
                         </div>
 
                         <h3 className="text-lg font-bold text-white leading-snug line-clamp-2">

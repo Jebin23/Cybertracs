@@ -6,7 +6,6 @@ import { CyberBeamHeader } from './CyberBackground';
 import { TextReveal, ParagraphReveal } from './TextReveal';
 import { 
   FileText, 
-  Sparkles, 
   Check, 
   X, 
   Search, 
@@ -16,9 +15,10 @@ import {
 
 interface ResearchViewProps {
   onNavigateContact: () => void;
+  onNavigatePresilion: () => void;
 }
 
-export function ResearchView({ onNavigateContact }: ResearchViewProps) {
+export function ResearchView({ onNavigateContact, onNavigatePresilion }: ResearchViewProps) {
   const [selectedPaper, setSelectedPaper] = useState<ResearchPaper | null>(null);
   const [copiedId, setCopiedId] = useState<string | null>(null);
   const [filter, setFilter] = useState<string>('all');
@@ -36,8 +36,6 @@ export function ResearchView({ onNavigateContact }: ResearchViewProps) {
   const publishedPapers = filteredPapers.filter(
     (p) => p.category === 'journal' || p.category === 'ieee_conference'
   );
-  const underPublicationPapers = filteredPapers.filter((p) => p.category === 'under_publication');
-  const inProgressPapers = filteredPapers.filter((p) => p.category === 'in_progress');
 
   const copyCitation = (paper: ResearchPaper) => {
     const citation = `${paper.authors}, "${paper.title}", ${paper.publication}, ${paper.year}.${paper.doi ? ` DOI: ${paper.doi}` : ''}`;
@@ -51,7 +49,7 @@ export function ResearchView({ onNavigateContact }: ResearchViewProps) {
       {/* Header */}
       <CyberBeamHeader
         title="Research & Scientific Publications"
-        subtitle="Bridging theoretical computer science, applied AI resilience, and enterprise cybersecurity with peer-reviewed IEEE publications and ongoing field investigations."
+        subtitle="Bridging theoretical computer science, applied AI resilience, and enterprise cybersecurity with peer-reviewed IEEE publications."
         kicker="CYBERTRACS RESEARCH LAB"
         bgImage={aboutHero}
       />
@@ -85,14 +83,6 @@ export function ResearchView({ onNavigateContact }: ResearchViewProps) {
             >
               International Journals
             </button>
-            <button
-              onClick={() => setFilter('in_progress')}
-              className={`px-3.5 py-1.5 text-xs font-semibold rounded-lg transition-colors whitespace-nowrap ${
-                filter === 'in_progress' ? 'bg-white text-blue-700 shadow-sm' : 'text-slate-600 hover:text-slate-900'
-              }`}
-            >
-              Active Investigations
-            </button>
           </div>
 
           <div className="relative w-full sm:w-64">
@@ -124,7 +114,7 @@ export function ResearchView({ onNavigateContact }: ResearchViewProps) {
               </span>
             </div>
 
-            <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 max-w-7xl mx-auto">
+            <div className="grid grid-cols-1 md:grid-cols-2 gap-6 max-w-7xl mx-auto">
               {publishedPapers.map((paper) => (
                   <div
                     key={paper.id}
@@ -191,100 +181,26 @@ export function ResearchView({ onNavigateContact }: ResearchViewProps) {
           </div>
         )}
 
-        {/* Section 2: Research Work under Publication */}
-        {underPublicationPapers.length > 0 && (
-          <div className="mt-16">
-            <h3 className="text-xl sm:text-2xl font-bold text-slate-900 tracking-tight mb-2">
-              Research Work under Publication
+        <div className="mt-12 rounded-2xl border border-blue-200 bg-gradient-to-r from-blue-50 via-white to-indigo-50 p-6 sm:p-8 flex flex-col md:flex-row items-start md:items-center justify-between gap-6">
+          <div>
+            <span className="text-xs font-mono font-bold uppercase tracking-wider text-orange-600">
+              Cybertracs Research Initiative
+            </span>
+            <h3 className="mt-2 text-xl sm:text-2xl font-black text-slate-900">
+              PresiliON™ MSAaaS
             </h3>
-            <p className="text-xs text-slate-500 mb-6">
-              Empirical investigations currently in editorial and peer review cycles
+            <p className="mt-2 max-w-2xl text-sm leading-relaxed text-slate-600">
+              Managed Security Awareness as a Service—experts continuously run, optimize, and improve your security awareness program.
             </p>
-
-            <div className="bg-slate-50 rounded-2xl p-6 sm:p-8 border border-slate-200 shadow-sm relative overflow-hidden">
-              <div className="grid grid-cols-1 md:grid-cols-12 gap-6 items-center">
-                <div className="md:col-span-8 space-y-3">
-                  <div className="inline-flex items-center gap-2 px-2.5 py-0.5 rounded text-xs font-mono font-bold text-orange-700 bg-orange-100 border border-orange-200">
-                    <Sparkles className="w-3 h-3 text-orange-600" />
-                    <span>Special Issue on Threat Prevention in India</span>
-                  </div>
-                  <h4 className="text-lg sm:text-xl font-bold text-slate-900">
-                    {underPublicationPapers[0].title}
-                  </h4>
-                  <p className="text-xs sm:text-sm text-slate-600 leading-relaxed">
-                    {underPublicationPapers[0].abstract}
-                  </p>
-                  <p className="text-xs text-blue-700 font-mono font-semibold">
-                    Author: {underPublicationPapers[0].authors}
-                  </p>
-                </div>
-
-                <div className="md:col-span-4 flex flex-col items-start md:items-end justify-center gap-3">
-                  <button
-                    onClick={() => setSelectedPaper(underPublicationPapers[0])}
-                    className="px-5 py-2.5 text-xs font-bold text-white bg-gradient-to-r from-orange-600 to-amber-600 rounded-lg hover:from-orange-500 hover:to-amber-500 transition-all shadow-sm"
-                  >
-                    View Study Scope
-                  </button>
-                  <span className="text-[11px] text-slate-500 font-mono">Status: In Final Review</span>
-                </div>
-              </div>
-            </div>
           </div>
-        )}
-
-        {/* Section 3: Active R&D Initiatives */}
-        {inProgressPapers.length > 0 && (
-          <div className="mt-16">
-            <h3 className="text-xl sm:text-2xl font-bold text-slate-900 tracking-tight mb-2">
-              Research Work under progress
-            </h3>
-            <p className="text-xs text-slate-500 mb-6">
-              Active engineering projects at Cybertracs Research Lab developing next-generation security models
-            </p>
-
-            <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
-              {inProgressPapers.map((paper, idx) => (
-                <div
-                  key={paper.id}
-                  className="bg-white rounded-2xl p-6 border border-slate-200 shadow-sm hover:shadow-md transition-all flex flex-col justify-between"
-                >
-                  <div className="space-y-3">
-                    <div className="flex items-center justify-between">
-                      <span className="text-xs font-mono text-orange-600 font-bold">
-                        0{idx + 1}. INITIATIVE
-                      </span>
-                      <span className="text-[10px] font-mono px-2 py-0.5 rounded bg-blue-50 text-blue-700 border border-blue-200 font-bold">
-                        ACTIVE R&D
-                      </span>
-                    </div>
-
-                    <h4 className="text-base font-bold text-slate-900 leading-snug">
-                      {paper.title}
-                    </h4>
-
-                    <p className="text-xs text-slate-600 leading-relaxed">
-                      {paper.abstract}
-                    </p>
-                  </div>
-
-                  <div className="mt-6 pt-4 border-t border-slate-100 flex items-center justify-between">
-                    <span className="text-[11px] text-slate-500 font-mono">
-                      Lab: Cybertracs Applied Security Group
-                    </span>
-                    <button
-                      onClick={() => setSelectedPaper(paper)}
-                      className="text-xs font-bold text-blue-700 hover:text-blue-800 flex items-center gap-1"
-                    >
-                      <span>Read Abstract</span>
-                      <ArrowRight className="w-3.5 h-3.5" />
-                    </button>
-                  </div>
-                </div>
-              ))}
-            </div>
-          </div>
-        )}
+          <button
+            onClick={onNavigatePresilion}
+            className="inline-flex items-center gap-2 rounded-lg bg-blue-700 px-5 py-3 text-sm font-bold text-white transition-colors hover:bg-blue-800 whitespace-nowrap"
+          >
+            View Page
+            <ArrowRight className="h-4 w-4" />
+          </button>
+        </div>
 
         {/* Bottom Banner */}
         <div className="mt-20 rounded-2xl p-8 sm:p-10 border-2 border-blue-400/40 bg-gradient-to-r from-blue-900 via-blue-800 to-indigo-950 text-white flex flex-col md:flex-row items-center justify-between gap-6 relative overflow-hidden shadow-2xl shadow-blue-950/30">

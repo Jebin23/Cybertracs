@@ -1,4 +1,4 @@
-export type PageId = 'home' | 'about' | 'services' | 'products' | 'research' | 'gallery' | 'careers' | 'contact';
+export type PageId = 'home' | 'about' | 'services' | 'products' | 'research' | 'presilion' | 'gallery' | 'careers' | 'contact';
 
 export interface ServiceItem {
   id: string;
@@ -38,7 +38,7 @@ export interface ResearchPaper {
   doi?: string;
   publisher: string;
   abstract: string;
-  category: 'journal' | 'ieee_conference' | 'under_publication' | 'in_progress';
+  category: 'journal' | 'ieee_conference';
   tags: string[];
 }
 

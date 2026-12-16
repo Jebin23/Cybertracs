@@ -63,7 +63,7 @@ const NAV_GROUPS: {
     sections: [
       {
         label: 'Our Solutions',
-        items: [{ label: 'Presilion', externalUrl: 'https://app.presilion.com' }],
+        items: [{ label: 'Presilion', externalUrl: 'https://presilion.com' }],
       },
       {
         label: 'Partner Solutions',
@@ -105,7 +105,10 @@ export function Navbar({ currentPage, currentServiceId, onNavigate }: NavbarProp
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-16 flex items-center justify-between gap-6">
           
           <button
-            onClick={() => handleNav('home')}
+            onClick={() => {
+              window.location.hash = 'home';
+              window.location.reload();
+            }}
             className="flex items-center text-left focus:outline-none shrink-0"
           >
             <img
@@ -234,7 +237,7 @@ export function Navbar({ currentPage, currentServiceId, onNavigate }: NavbarProp
             <button
               onClick={() => handleNav('research')}
               className={`transition-colors hover:text-cyan-700 whitespace-nowrap px-2 py-1 ${
-                currentPage === 'research' ? 'text-cyan-700 font-semibold' : ''
+                currentPage === 'research' || currentPage === 'presilion' ? 'text-cyan-700 font-semibold' : ''
               }`}
             >
               Research

@@ -26,10 +26,12 @@ export function ServiceModal({ service, onClose, onSchedule }: ServiceModalProps
             <X className="w-5 h-5" />
           </button>
 
-          <div className="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded text-xs font-mono font-medium text-orange-400 bg-orange-950/50 border border-orange-800/40 mb-2">
-            <Shield className="w-3.5 h-3.5" />
-            <span>{service.badge}</span>
-          </div>
+          {service.badge && (
+            <div className="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded text-xs font-mono font-medium text-orange-400 bg-orange-950/50 border border-orange-800/40 mb-2">
+              <Shield className="w-3.5 h-3.5" />
+              <span>{service.badge}</span>
+            </div>
+          )}
 
           <h2 className="text-xl sm:text-2xl font-bold text-white tracking-tight pr-8">
             {service.title}

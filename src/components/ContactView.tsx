@@ -1,14 +1,12 @@
 import { useState } from 'react';
 import { COMPANY_INFO, SERVICES } from '../data/content';
+import { researchBoardroom } from '../assets/images';
 import { CyberBeamHeader } from './CyberBackground';
 import { 
   Mail, 
   MapPin, 
   CheckCircle2, 
   Send, 
-  ExternalLink, 
-  Building2, 
-  Clock, 
   ShieldCheck,
   AlertCircle
 } from 'lucide-react';
@@ -33,9 +31,6 @@ export function ContactView({ preselectedService }: ContactViewProps) {
   const [submitted, setSubmitted] = useState(false);
   const [submitting, setSubmitting] = useState(false);
   const [errorMsg, setErrorMsg] = useState('');
-  const [mapZoom, setMapZoom] = useState(14);
-  const [mapViewType, setMapViewType] = useState<'schematic' | 'satellite'>('schematic');
-
   const industries = [
     'Technology & SaaS',
     'Banking, Financial Services & Insurance (BFSI)',
@@ -178,10 +173,6 @@ export function ContactView({ preselectedService }: ContactViewProps) {
                 </div>
               </div>
 
-              <div className="pt-2 flex items-center gap-2.5 text-xs text-slate-900 font-mono font-bold">
-                <Clock className="w-4 h-4 text-blue-700 shrink-0" />
-                <span>Advisory Desk: Mon – Sat, 9:00 AM – 7:00 PM IST</span>
-              </div>
             </div>
           </div>
 
@@ -395,106 +386,24 @@ export function ContactView({ preselectedService }: ContactViewProps) {
           </div>
         </div>
 
-        {/* Section: Interactive Bengaluru Office Map */}
+        {/* Bengaluru Headquarters */}
         <div className="space-y-4">
-          <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-2 border-b-2 border-slate-200 pb-4">
-            <div>
-              <h3 className="text-xl font-black text-slate-950 tracking-tight">
-                Our Bengaluru Headquarters Location
-              </h3>
-              <p className="text-xs sm:text-sm text-slate-800 font-semibold mt-0.5">
-                WeWork, Salarpuria Symbiosis, Bannerghatta Road, Arekere, Bengaluru 560076
-              </p>
-            </div>
-            <div className="flex items-center gap-2">
-              <button
-                onClick={() => setMapViewType(mapViewType === 'schematic' ? 'satellite' : 'schematic')}
-                className="px-3.5 py-1.5 rounded-lg bg-slate-100 border-2 border-slate-300 text-xs font-mono text-slate-900 hover:bg-slate-200 transition-colors font-bold"
-              >
-                View: {mapViewType === 'schematic' ? 'Digital Schematic' : 'Satellite Surface'}
-              </button>
-              <a
-                href="https://maps.google.com/?q=WeWork+Salarpuria+Symbiosis+Bannerghatta+Road+Bengaluru"
-                target="_blank"
-                rel="noreferrer"
-                className="px-4 py-1.5 rounded-lg bg-blue-700 text-white text-xs font-black hover:bg-blue-800 transition-colors flex items-center gap-1.5 shadow-sm"
-              >
-                <span>Open in Google Maps</span>
-                <ExternalLink className="w-3.5 h-3.5" />
-              </a>
-            </div>
+          <div className="border-b-2 border-slate-200 pb-4">
+            <h3 className="text-xl font-black text-slate-950 tracking-tight">
+              Our Bengaluru Headquarters
+            </h3>
+            <p className="text-xs sm:text-sm text-slate-800 font-semibold mt-0.5">
+              WeWork, Salarpuria Symbiosis, Bannerghatta Road, Arekere, Bengaluru 560076
+            </p>
           </div>
 
-          {/* Map Viewer Box */}
-          <div className="relative h-96 w-full rounded-2xl overflow-hidden border-2 border-slate-300 bg-slate-950 shadow-md">
-            <div 
-              className={`absolute inset-0 transition-all duration-500 ${
-                mapViewType === 'schematic' 
-                  ? 'bg-[#061226] cyber-grid' 
-                  : 'bg-[#0a1829] bg-gradient-to-br from-slate-950 via-[#071933] to-[#040d1a]'
-              }`}
-            >
-              <svg className="w-full h-full opacity-60 pointer-events-none" viewBox="0 0 1000 500">
-                <path d="M 0,150 Q 300,100 600,250 T 1000,280" fill="none" stroke="rgba(56, 189, 248, 0.25)" strokeWidth="3" />
-                <path d="M 100,500 L 450,220 L 800,0" fill="none" stroke="rgba(56, 189, 248, 0.2)" strokeWidth="2.5" />
-                <path d="M 480,0 L 510,240 L 540,500" fill="none" stroke="rgba(249, 115, 22, 0.4)" strokeWidth="4" />
-                <path d="M 200,320 L 700,350 L 950,420" fill="none" stroke="rgba(148, 163, 184, 0.15)" strokeWidth="1.5" />
-                <path d="M 300,180 L 850,200" fill="none" stroke="rgba(148, 163, 184, 0.15)" strokeWidth="1" />
-                <ellipse cx="680" cy="210" rx="45" ry="25" fill="rgba(14, 165, 233, 0.1)" stroke="rgba(14, 165, 233, 0.25)" />
-                <ellipse cx="320" cy="280" rx="35" ry="18" fill="rgba(14, 165, 233, 0.08)" />
-              </svg>
-
-              {/* Pin Marker at WeWork */}
-              <div className="absolute top-[48%] left-[51%] -translate-x-1/2 -translate-y-1/2 z-20 flex flex-col items-center">
-                <div className="relative">
-                  <div className="w-12 h-12 rounded-full bg-orange-500/20 animate-ping absolute -inset-0" />
-                  <div className="w-10 h-10 rounded-full bg-gradient-to-tr from-orange-600 to-amber-500 border-2 border-white shadow-xl shadow-orange-950 flex items-center justify-center text-white relative z-10">
-                    <Building2 className="w-5 h-5" />
-                  </div>
-                </div>
-                <div className="mt-2 bg-slate-900/95 backdrop-blur-md px-3.5 py-1.5 rounded-lg border border-cyan-500 shadow-xl text-center whitespace-nowrap">
-                  <span className="text-xs font-black text-white block">Cybertracs HQ</span>
-                  <span className="text-[10px] text-cyan-300 font-mono font-bold">WeWork Salarpuria Symbiosis</span>
-                </div>
-              </div>
-
-              {/* Zoom controls */}
-              <div className="absolute bottom-4 right-4 z-20 flex flex-col gap-1 bg-slate-900/95 rounded-lg p-1 border border-cyan-800">
-                <button
-                  onClick={() => setMapZoom(Math.min(18, mapZoom + 1))}
-                  className="w-8 h-8 flex items-center justify-center text-slate-100 hover:text-white hover:bg-slate-800 rounded font-mono text-sm font-bold"
-                  title="Zoom In"
-                >
-                  +
-                </button>
-                <button
-                  onClick={() => setMapZoom(Math.max(10, mapZoom - 1))}
-                  className="w-8 h-8 flex items-center justify-center text-slate-100 hover:text-white hover:bg-slate-800 rounded font-mono text-sm font-bold"
-                  title="Zoom Out"
-                >
-                  -
-                </button>
-              </div>
-
-              {/* Overlay Info Card */}
-              <div className="absolute top-4 left-4 z-20 max-w-xs bg-white/95 backdrop-blur-md p-4 rounded-xl border-2 border-slate-300 shadow-xl text-xs space-y-2 text-slate-950">
-                <div className="flex items-start gap-2.5">
-                  <MapPin className="w-5 h-5 text-orange-600 shrink-0 mt-0.5" />
-                  <div>
-                    <h5 className="font-black text-slate-950 text-xs">
-                      WeWork Salarpuria Symbiosis
-                    </h5>
-                    <p className="text-[11px] text-slate-900 font-medium mt-0.5 leading-snug">
-                      Bannerghatta Main Rd, Venugopal Reddy Layout, Arekere, Bengaluru, Karnataka 560076
-                    </p>
-                  </div>
-                </div>
-                <div className="pt-2 border-t border-slate-200 flex items-center justify-between text-[10px] text-blue-800 font-mono font-bold">
-                  <span>GPS: 12.8906° N, 77.5997° E</span>
-                  <span className="text-emerald-700">Open: Mon-Sat</span>
-                </div>
-              </div>
-            </div>
+          <div className="relative h-96 w-full rounded-2xl overflow-hidden border-2 border-slate-300 shadow-md">
+            <img
+              src={researchBoardroom}
+              alt="Cybertracs team working in a modern office room"
+              className="absolute inset-0 w-full h-full object-cover"
+            />
+            <div className="absolute inset-0 bg-gradient-to-t from-slate-950/35 via-transparent to-transparent" />
           </div>
         </div>
       </div>

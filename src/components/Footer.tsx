@@ -20,7 +20,7 @@ export function Footer({ onNavigate }: FooterProps) {
   ];
 
   const footerSolutions = [
-    { label: 'Presilion', href: 'https://app.presilion.com' },
+    { label: 'Presilion', href: 'https://presilion.com' },
     { label: 'Rapid7', href: 'https://www.rapid7.com/' },
     { label: 'Akamai Guardicore', href: 'https://www.akamai.com/products/akamai-guardicore-segmentation' },
   ];
@@ -35,11 +35,21 @@ export function Footer({ onNavigate }: FooterProps) {
           
           {/* Column 1: Brand & Overview (4 cols) */}
           <div className="lg:col-span-4 space-y-4">
-            <img
-              src={cybertracsFooterLogo}
-              alt="Cybertracs Technologies | Consulting | Research"
-              className="w-full max-w-[280px] h-auto"
-            />
+            <button
+              type="button"
+              onClick={() => {
+                window.location.hash = 'home';
+                window.location.reload();
+              }}
+              className="block text-left focus:outline-none"
+              aria-label="Refresh Cybertracs website"
+            >
+              <img
+                src={cybertracsFooterLogo}
+                alt="Cybertracs Technologies | Consulting | Research"
+                className="w-full max-w-[280px] h-auto"
+              />
+            </button>
 
             <p className="text-xs text-slate-600 leading-relaxed max-w-sm">
               {COMPANY_INFO.summary}

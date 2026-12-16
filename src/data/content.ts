@@ -13,7 +13,7 @@ export const COMPANY_INFO = {
   shortName: 'Cybertracs',
   tagline: 'Technology | Consulting | Research',
   founded: '2019',
-  founder: 'Mr. Guru Prasad, Ph.D.',
+  founder: 'Dr. Guru Prasad, Ph.D.',
   recognition: 'MSME & DIPP Approved Startup',
   email: 'support@cybertracs.in',
   address: 'WeWork, Salarpuria, Symbiosis, Bannerghatta Rd, AK Colony, Arekere, Bengaluru, Karnataka 560076, India',
@@ -61,7 +61,7 @@ export const SERVICES: ServiceItem[] = [
     id: 'it-advisory',
     title: 'Information Technology Advisory Services',
     shortDesc: 'We provide customized strategies to enhance your IT systems, ensuring they align with and support your business objectives for maximum efficiency.',
-    badge: 'Enterprise Architecture & Cloud',
+    badge: '',
     fullDesc: 'In today\'s rapidly evolving digital landscape, businesses need expert guidance to navigate the complexities of Information Technology (IT) and leverage it as a strategic enabler for growth. Our IT Advisory Services are designed to help organizations of all sizes achieve their technology goals while optimizing performance, enhancing security, and driving innovation.',
     benefits: [
       {
@@ -91,16 +91,8 @@ export const SERVICES: ServiceItem[] = [
         description: 'Independent evaluation of vendor platforms, hardware, and enterprise software to avoid vendor lock-in.',
       },
       {
-        title: 'IT Risk & Security Advisory',
-        description: 'Proactively identifying architectural vulnerabilities before they manifest as operational failures.',
-      },
-      {
         title: 'Cloud Advisory & Migration Strategy',
         description: 'Designing safe multi-cloud and hybrid architectures with strict compliance and cost governance.',
-      },
-      {
-        title: 'IT Governance and Compliance',
-        description: 'Aligning internal IT operational policies with global standards (ITIL, COBIT) and regulatory mandates.',
       },
       {
         title: 'IT Performance Optimization',
@@ -110,16 +102,15 @@ export const SERVICES: ServiceItem[] = [
     whyItMatters: [
       { title: 'Informed Tech Investments', description: 'Eliminating guesswork and directing budget to high-ROI technology initiatives.' },
       { title: 'Operational Agility', description: 'Equipping systems to pivot quickly as business priorities shift.' },
-      { title: 'Mitigate Operational Risks', description: 'Establishing business continuity protocols before disruption occurs.' },
       { title: 'Culture of Continuous Improvement', description: 'Embedding automated metrics and feedback loops across the engineering stack.' },
     ],
-    keyHighlights: ['Multi-Cloud Architecture', 'Vendor Agnostic Evaluation', 'Cost Optimization', 'ITIL/COBIT Alignment'],
+    keyHighlights: ['Multi-Cloud Architecture', 'Vendor Agnostic Evaluation', 'Cost Optimization'],
   },
   {
     id: 'cyber-security',
     title: 'Cyber Security Advisory Services',
     shortDesc: 'Our experts guide you in fortifying your digital defences, offering insights on the latest threats and how to mitigate them.',
-    badge: 'Threat Mitigation & Defense',
+    badge: '',
     fullDesc: 'In today\'s interconnected digital world, cyber threats are evolving rapidly, posing significant risks to organizations of all sizes. Our Cyber Security Advisory Services are designed to help businesses protect their digital assets, ensure regulatory compliance, and build lasting resilience against cyberattacks.',
     benefits: [
       {
@@ -136,7 +127,7 @@ export const SERVICES: ServiceItem[] = [
       },
       {
         title: 'Regulatory Compliance',
-        description: 'Stay fully compliant with evolving global and Indian cybersecurity regulations including ISO 27001, GDPR, and DPDP Act 2023.',
+        description: 'Stay fully compliant with evolving global and Indian cybersecurity regulations including ISO 27001 and DPDP Act 2023.',
       },
     ],
     delivery: [
@@ -156,14 +147,6 @@ export const SERVICES: ServiceItem[] = [
         title: 'Penetration Testing & Vulnerability Management',
         description: 'Simulated real-world offensive attacks against applications, APIs, networks, and personnel.',
       },
-      {
-        title: 'Security Awareness & Culture Training',
-        description: 'Empowering employees to detect sophisticated phishing, social engineering, and credential harvesting attempts.',
-      },
-      {
-        title: 'Cloud Security Advisory',
-        description: 'Hardening AWS, Azure, and Google Cloud workloads using zero-trust network principles.',
-      },
     ],
     whyItMatters: [
       { title: 'Resilient Security Posture', description: 'Withstand persistent threat actors without halting mission-critical systems.' },
@@ -171,13 +154,13 @@ export const SERVICES: ServiceItem[] = [
       { title: 'Business Continuity', description: 'Minimize mean-time-to-detect (MTTD) and mean-time-to-recover (MTTR).' },
       { title: 'Customer & Partner Trust', description: 'Demonstrate audited cybersecurity rigor to win enterprise contracts.' },
     ],
-    keyHighlights: ['Zero Trust Frameworks', 'Offensive Red Teaming', 'DPDP & GDPR Compliance', 'Incident Response Runbooks'],
+    keyHighlights: ['Zero Trust Frameworks', 'DPDP & ISO 27001 Compliance'],
   },
   {
     id: 'iso-27001',
     title: 'ISO 27001 Documentation and Consultancy',
     shortDesc: 'Creating and managing ISO 27001 documentation can be a daunting task. Our team of experts provides tailored support to ensure your organization meets the standard requirements.',
-    badge: 'Information Security Management System',
+    badge: '',
     fullDesc: 'Establishing a certified Information Security Management System (ISMS) according to ISO/IEC 27001:2022 is the gold standard for verifying organizational security credibility. Cybertracs guides your team from gap analysis to official stage-1 and stage-2 certification audits with zero friction.',
     benefits: [
       {
@@ -226,9 +209,9 @@ export const SERVICES: ServiceItem[] = [
   {
     id: 'dpdpa-compliance',
     title: 'DPDPA Compliance Consultancy',
-    shortDesc: 'Practical guidance to help organizations strengthen personal data governance and prepare for applicable Digital Personal Data Protection Act requirements.',
-    badge: 'Digital Personal Data Protection Act',
-    fullDesc: 'Cybertracs supports organizations in reviewing personal data practices and improving governance in line with applicable Digital Personal Data Protection Act requirements. Engagements are tailored to the organization and focus on practical readiness, accountable processes, and clear documentation.',
+    shortDesc: 'Practical guidance to help organizations strengthen personal data governance and prepare for applicable DPDPA requirements.',
+    badge: '',
+    fullDesc: 'Cybertracs supports organizations in reviewing personal data practices and improving governance in line with applicable DPDPA requirements. Engagements are tailored to the organization and focus on practical readiness, accountable processes, and clear documentation.',
     benefits: [
       {
         title: 'Clearer Data Governance',
@@ -272,156 +255,6 @@ export const SERVICES: ServiceItem[] = [
       { title: 'Sustained Oversight', description: 'Establish a foundation for periodic review as business practices and requirements evolve.' },
     ],
     keyHighlights: ['DPDPA Readiness Review', 'Personal Data Mapping', 'Process Documentation', 'Implementation Roadmap'],
-  },
-  {
-    id: 'xiot-security',
-    title: 'XIoT Security Assessment & Advisory Services',
-    shortDesc: 'Protecting the Future of Connected Devices in an increasingly connected world, where the Extended Internet of Things (XIoT) transforms industries and lives.',
-    badge: 'IoT / OT / Medical & Connected Devices',
-    fullDesc: 'Extended Internet of Things (XIoT) encompasses IoT, Industrial IoT (IIoT), Operational Technology (OT), and Internet of Medical Things (IoMT). As billions of physical devices connect to enterprise clouds, Cybertracs provides specialized firmware analysis, protocol auditing, and operational segmentation advisory.',
-    benefits: [
-      {
-        title: 'Bridging IT and OT Boundaries',
-        description: 'Harmonize cyber policies between enterprise cloud infrastructure and mission-critical shop floor / field devices.',
-      },
-      {
-        title: 'Device Lifecycle Hardening',
-        description: 'Enforce cryptographic identity, secure boot, signed firmware updates, and hardware root of trust.',
-      },
-      {
-        title: 'Operational Safety Preservation',
-        description: 'Assess industrial control protocols (Modbus, BACnet, MQTT, OPC UA) without causing unintended plant disruption.',
-      },
-      {
-        title: 'Supply Chain Component Verification',
-        description: 'Analyze Software Bill of Materials (SBOM) for open-source embedded vulnerabilities in third-party chipsets.',
-      },
-    ],
-    delivery: [
-      {
-        title: 'XIoT Architecture & Perimeter Modeling',
-        description: 'Mapping device communications, field gateways, and cloud ingestion endpoints.',
-      },
-      {
-        title: 'Firmware Reverse Engineering & Vulnerability Scanning',
-        description: 'Extracting binaries to detect hardcoded credentials, buffer overflows, and insecure network listeners.',
-      },
-      {
-        title: 'Zero Trust Network Segmentation for OT',
-        description: 'Isolating vulnerable legacy controllers from public internet exposure via micro-segmentation.',
-      },
-      {
-        title: 'XIoT Compliance & Standards Alignment',
-        description: 'Aligning device fleets with IEC 62443, NIST SP 800-82, and ETSI EN 303 645 guidelines.',
-      },
-    ],
-    whyItMatters: [
-      { title: 'Prevent Physical Disruptions', description: 'Guard against ransomware halting manufacturing lines or medical sensors.' },
-      { title: 'Prevent Device Botnet Weaponization', description: 'Ensure your IoT products cannot be hijacked for volumetric DDoS attacks.' },
-      { title: 'Protect Intellectual Property', description: 'Prevent reverse-engineering of proprietary embedded algorithms.' },
-      { title: 'Comply with Global Device Directives', description: 'Satisfy emerging cyber resilience requirements for connected consumer electronics.' },
-    ],
-    keyHighlights: ['IEC 62443 Alignment', 'Firmware Analysis', 'OT/IT Microsegmentation', 'SBOM Security Auditing'],
-  },
-  {
-    id: 'it-risk-assessment',
-    title: 'Information Technology Risk Assessment',
-    shortDesc: 'We conduct in-depth assessments to identify vulnerabilities, helping you safeguard your assets by reducing potential risks.',
-    badge: 'Quantitative Risk Modeling',
-    fullDesc: 'Modern enterprises operate complex digital ecosystems where a single unpatched API or vendor dependency can cascade into business failure. Cybertracs conducts comprehensive quantitative and qualitative IT risk evaluations to provide actionable mitigation prioritization.',
-    benefits: [
-      {
-        title: 'Clear Risk Prioritization',
-        description: 'Rank vulnerabilities by business impact and likelihood rather than generic raw severity scores.',
-      },
-      {
-        title: 'Executive-Ready Insights',
-        description: 'Translate technical vulnerabilities into monetary loss projections understandable by C-suite executives.',
-      },
-      {
-        title: 'Third-Party & Vendor Evaluation',
-        description: 'Uncover shadow IT, SaaS dependencies, and supply chain liabilities before they impact SLA guarantees.',
-      },
-      {
-        title: 'Regulatory Audit Evidence',
-        description: 'Deliver certified documentation validating adherence to Indian and international information security mandates.',
-      },
-    ],
-    delivery: [
-      {
-        title: 'Critical Asset Identification & Mapping',
-        description: 'Cataloging databases, infrastructure dependencies, and customer touchpoints.',
-      },
-      {
-        title: 'Threat Modeling & Scenario Simulation',
-        description: 'Evaluating realistic attack vectors including credential theft, insider threats, and ransomware extortion.',
-      },
-      {
-        title: 'Risk Treatment Plan Formulation',
-        description: 'Actionable recommendations categorized into Accept, Transfer, Mitigate, or Avoid protocols.',
-      },
-      {
-        title: 'Continuous Exposure Monitoring Blueprint',
-        description: 'Setting up recurring automated telemetry to spot risk drift as systems change over time.',
-      },
-    ],
-    whyItMatters: [
-      { title: 'Prudent Capital Allocation', description: 'Spend security budgets where they produce the highest quantifiable risk reduction.' },
-      { title: 'Boardroom Transparency', description: 'Provide audit committees with objective security posture metrics.' },
-      { title: 'Resilience Against Disruptions', description: 'Pre-empt catastrophic data loss with tested contingency procedures.' },
-      { title: 'Contractual Compliance', description: 'Fulfill customer vendor risk assessment requirements rapidly.' },
-    ],
-    keyHighlights: ['FAIR / NIST Risk Methodology', 'Third-Party Risk Review', 'Monetary Impact Modeling', 'Prioritized Remediation'],
-  },
-  {
-    id: 'managed-security',
-    title: 'Managed Security Services',
-    shortDesc: 'Our team provides 24/7 security operations centre services, delivering real-time monitoring, threat detection, and incident management to protect your systems and data.',
-    badge: '24/7 SOC & Threat Hunting',
-    fullDesc: 'Modern attacks occur around the clock. Cybertracs Managed Security Services provide enterprise-grade Security Operations Centre (SOC) monitoring, threat detection, and incident response, functioning as an agile extension of your internal IT department.',
-    benefits: [
-      {
-        title: '24/7/365 Vigilance',
-        description: 'Continuous monitoring of cloud logs, network traffic, and endpoint telemetry without hiring an in-house night shift.',
-      },
-      {
-        title: 'Rapid Containment',
-        description: 'Automated playbooks and human analyst intervention isolate compromised hosts in minutes, not days.',
-      },
-      {
-        title: 'Proactive Threat Hunting',
-        description: 'Experienced analysts actively search for indicators of compromise (IoCs) and stealthy lateral movement.',
-      },
-      {
-        title: 'Predictable Operational Cost',
-        description: 'Turn unpredictable incident expenses into a transparent, budgeted monthly advisory partnership.',
-      },
-    ],
-    delivery: [
-      {
-        title: 'SIEM / XDR Telemetry Aggregation',
-        description: 'Correlating logs from AWS, Microsoft 365, Kubernetes, firewalls, and endpoints.',
-      },
-      {
-        title: 'Real-Time Alert Triage & Analysis',
-        description: 'Filtering out noise and escalating only verified high-confidence security incidents.',
-      },
-      {
-        title: 'Incident Containment & Remediation Support',
-        description: 'Guiding internal teams through malware eradication, session revocation, and forensic preservation.',
-      },
-      {
-        title: 'Monthly Posture & Threat Intelligence Reports',
-        description: 'Detailed analysis of emerging trends, blocked attacks, and hardening recommendations.',
-      },
-    ],
-    whyItMatters: [
-      { title: 'Zero Alert Fatigue', description: 'Internal engineers focus on core business features while we manage security noise.' },
-      { title: 'Sub-15 Minute Triage', description: 'Drastically shorten attacker dwell time to stop breaches in their earliest stages.' },
-      { title: 'Deep Threat Intelligence', description: 'Benefit from cross-industry telemetry and threat actor signature tracking.' },
-      { title: 'Compliance Logging Standards', description: 'Retain tamper-proof audit trails required for legal and forensic compliance.' },
-    ],
-    keyHighlights: ['24/7 Security Operations', 'Real-Time SIEM/XDR Triage', 'Rapid Incident Containment', 'Threat Hunting'],
   },
 ];
 
@@ -502,51 +335,30 @@ export const RESEARCH_PAPERS: ResearchPaper[] = [
     id: 'paper-4',
     title: 'A Study on the Adoption of Threat Prevention and Dark Web Monitoring for Information Security Management in India',
     authors: 'Cybertracs Research Group (Led by S. Guru Prasad)',
-    publication: 'Research Work under Publication (Special Issue on Indian Cyber Threat Landscape)',
+    publication: 'Indian Journal of Information Sources and Services',
     year: '2024–2025',
-    publisher: 'Peer-Reviewed Publication in Review',
-    abstract: 'A comprehensive empirical study analyzing how Indian financial, healthcare, and IT startups are adopting proactive threat intelligence and dark web credential scraping. Highlights the shift from reactive perimeter firewalls to continuous exposure management in compliance with the Digital Personal Data Protection (DPDP) Act.',
-    category: 'under_publication',
+    publisher: 'Indian Journal of Information Sources and Services',
+    abstract: 'A comprehensive empirical study analyzing how Indian financial, healthcare, and IT startups are adopting proactive threat intelligence and dark web credential scraping. Highlights the shift from reactive perimeter firewalls to continuous exposure management in compliance with the DPDP Act.',
+    category: 'journal',
     tags: ['Dark Web Monitoring', 'Threat Prevention', 'India DPDP Compliance', 'Empirical Study'],
-  },
-  {
-    id: 'paper-5',
-    title: 'Creating a Resilient Cyber Security Framework',
-    authors: 'Cybertracs Research Lab',
-    publication: 'Ongoing Research Project',
-    year: '2025–2026',
-    publisher: 'Cybertracs Technical Working Group',
-    abstract: 'Designing an open, adaptable cyber resilience framework specifically tailored for growing enterprises and MSMEs. Focuses on combining ISO 27001 requirements with lightweight real-time telemetry, zero-trust network access, and rapid automated incident containment.',
-    category: 'in_progress',
-    tags: ['Resilience Framework', 'MSME Cybersecurity', 'Zero Trust', 'Standards Integration'],
-  },
-  {
-    id: 'paper-6',
-    title: 'Continuous Threat Exposure Monitoring and Risk Mitigation',
-    authors: 'Cybertracs Research Lab',
-    publication: 'Ongoing Research Project',
-    year: '2025–2026',
-    publisher: 'Cybertracs Technical Working Group',
-    abstract: 'Developing automated probers and graph-based attack path modeling to quantify real-time risk exposure across hybrid clouds, exposed APIs, and supply chain vendors.',
-    category: 'in_progress',
-    tags: ['CTEM', 'Attack Path Analysis', 'Exposure Management', 'Automated Triage'],
   },
 ];
 
 export const TEAM_MEMBERS: TeamMember[] = [
   {
-    name: 'Mr. Guru Prasad, Ph.D.',
+    name: 'Dr. Guru Prasad, Ph.D.',
     role: 'Founder and Director',
     credentials: '',
     bio: 'Founder and Director with over 25 years of experience in networking and cybersecurity across leading IT solution companies, OEMs, and Fortune 100 organizations in India, the Middle East, and Africa.',
-    fullBio: 'Mr. Guru Prasad is the Founder and Director of Cybertracs Technologies & Research Private Limited, Bangalore. He has over 25 years of experience in the Networking & Cyber Security field. He has worked in various Information Technology solution companies and Original Equipment Manufacturers across India, Middle East and Africa. He has worked in many Fortune 100 companies in his career. He brings in his rich knowledge and experience in this field.\n\nHe is a Certified Information Systems Auditor (CISA) from ISACA. He is an International Register of Certificated Auditors (IRCA) certified ISO27001 Information Security Management Systems Lead Auditor. On the academic front, He holds an MBA and a PG Diploma in Cyber Law & Cyber Forensics from National Law School (NLSIU) Bangalore. His Areas of Interest are Cyber Security infrastructure framework creation, Cyber Threat Prevention, Cyber Law, XIoT Security.',
+    fullBio: 'Dr. Guru Prasad is the Founder and Director of Cybertracs Technologies & Research Private Limited, Bangalore. He has over 25 years of experience in the Networking & Cyber Security field. He has worked in various Information Technology solution companies and Original Equipment Manufacturers across India, Middle East and Africa. He has worked in many Fortune 100 companies in his career. He brings in his rich knowledge and experience in this field.\n\nHe is a Certified Information Systems Auditor (CISA) from ISACA. He is an International Register of Certificated Auditors (IRCA) certified ISO27001 Information Security Management Systems Lead Auditor. On the academic front, He holds an MBA and a PG Diploma in Cyber Law & Cyber Forensics from National Law School (NLSIU) Bangalore. His Areas of Interest are Cyber Resilience, Cyber Security infrastructure framework creation, Cyber Threat Prevention, Cyber Law, XIoT Security.',
     expertise: ['Cyber Resilience Framework', 'DPDPA', 'ISO 27001'],
   },
   {
     name: 'Mrs. G. Devi Meenakshi',
     role: 'Director',
     credentials: '',
-    bio: 'Mrs. G. Devi Meenakshi leads Human Resources and financial operations at Cybertracs, supporting talent management, employee development, budgeting, financial planning, and statutory compliance.',
+    bio: 'Human Resources manages talent acquisition, employee development, performance, and workplace engagement. Finance manages financial planning, budgeting, accounting, cash flow, reporting, and regulatory compliance.',
+    fullBio: 'Human Resources: Human Resources plays a vital role in managing an organization\'s workforce by focusing on talent acquisition, employee development, performance management, and workplace engagement. It involves recruiting the right talent, managing employee records, coordinating training programs, monitoring performance, and ensuring employee satisfaction.\n\nFinance: Finance is responsible for managing an organization\'s financial resources through effective planning, budgeting, accounting, and financial analysis. It focuses on monitoring income and expenses, maintaining accurate financial records, managing cash flow, preparing financial reports, and ensuring regulatory compliance.',
     expertise: ['Human Resources', 'Talent Management', 'Finance', 'Budgeting'],
   },
 ];

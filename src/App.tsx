@@ -12,6 +12,7 @@ import { ContactView } from './components/ContactView';
 import { ServiceModal } from './components/ServiceModal';
 import { ProductView } from './components/ProductView';
 import { CareersView } from './components/CareersView';
+import { PresilionView } from './components/PresilionView';
 
 export default function App() {
   const [currentPage, setCurrentPage] = useState<PageId>('home');
@@ -23,7 +24,7 @@ export default function App() {
   useEffect(() => {
     const handleHash = () => {
       const hash = window.location.hash.replace('#', '').toLowerCase();
-      if (['home', 'about', 'services', 'products', 'research', 'gallery', 'careers', 'contact'].includes(hash)) {
+      if (['home', 'about', 'services', 'products', 'research', 'presilion', 'gallery', 'careers', 'contact'].includes(hash)) {
         setCurrentPage(hash as PageId);
       }
     };
@@ -82,7 +83,14 @@ export default function App() {
         )}
 
         {currentPage === 'research' && (
-          <ResearchView onNavigateContact={() => handleNavigateContact()} />
+          <ResearchView
+            onNavigateContact={() => handleNavigateContact()}
+            onNavigatePresilion={() => handleNavigate('presilion')}
+          />
+        )}
+
+        {currentPage === 'presilion' && (
+          <PresilionView onNavigateContact={handleNavigateContact} />
         )}
 
         {currentPage === 'gallery' && (

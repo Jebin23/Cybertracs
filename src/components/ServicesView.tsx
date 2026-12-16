@@ -93,10 +93,12 @@ export function ServicesView({ initialServiceId, onNavigateContact }: ServicesVi
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start relative z-10">
             {/* Left 7 cols: Title & Overview */}
             <div className="lg:col-span-7 space-y-4">
-              <div className="inline-flex items-center gap-2 px-3 py-1 rounded-md text-xs font-mono font-bold text-orange-600 bg-orange-50 border border-orange-200">
-                <IconComponent className="w-4 h-4 text-orange-600" />
-                <span>{currentService.badge}</span>
-              </div>
+              {currentService.badge && (
+                <div className="inline-flex items-center gap-2 px-3 py-1 rounded-md text-xs font-mono font-bold text-orange-600 bg-orange-50 border border-orange-200">
+                  <IconComponent className="w-4 h-4 text-orange-600" />
+                  <span>{currentService.badge}</span>
+                </div>
+              )}
 
               <TextReveal
                 text={currentService.title}
@@ -146,35 +148,135 @@ export function ServicesView({ initialServiceId, onNavigateContact }: ServicesVi
               </div>
 
               <div className="space-y-3">
-                <div className="p-3.5 rounded-lg bg-slate-50 border border-slate-200">
-                  <div className="flex items-center gap-2 text-xs font-bold text-slate-900">
-                    <Layers className="w-4 h-4 text-blue-700" />
-                    <span>Holistic Strategy & Gap Analysis</span>
-                  </div>
-                  <p className="text-[11px] text-slate-600 mt-1 leading-relaxed">
-                    Zero-compromise security blueprints tailored to client scale and cloud topology.
-                  </p>
-                </div>
+                {currentService.id === 'cyber-security' ? (
+                  <>
+                    <div className="p-3.5 rounded-lg bg-slate-50 border border-slate-200">
+                      <div className="flex items-center gap-2 text-xs font-bold text-slate-900">
+                        <Layers className="w-4 h-4 text-blue-700" />
+                        <span>1. Security Assessment</span>
+                      </div>
+                      <p className="text-[11px] text-slate-600 mt-1 leading-relaxed">
+                        Identify vulnerabilities and potential cyber threats.
+                      </p>
+                    </div>
 
-                <div className="p-3.5 rounded-lg bg-slate-50 border border-slate-200">
-                  <div className="flex items-center gap-2 text-xs font-bold text-slate-900">
-                    <Cpu className="w-4 h-4 text-orange-600" />
-                    <span>Technical Rigor & Penetration Drills</span>
-                  </div>
-                  <p className="text-[11px] text-slate-600 mt-1 leading-relaxed">
-                    Offensive simulated scenarios and defensive telemetry validation by senior researchers.
-                  </p>
-                </div>
+                    <div className="p-3.5 rounded-lg bg-slate-50 border border-slate-200">
+                      <div className="flex items-center gap-2 text-xs font-bold text-slate-900">
+                        <Cpu className="w-4 h-4 text-orange-600" />
+                        <span>2. Risk Management</span>
+                      </div>
+                      <p className="text-[11px] text-slate-600 mt-1 leading-relaxed">
+                        Develop strategies to minimize security risks.
+                      </p>
+                    </div>
 
-                <div className="p-3.5 rounded-lg bg-slate-50 border border-slate-200">
-                  <div className="flex items-center gap-2 text-xs font-bold text-slate-900">
-                    <TrendingUp className="w-4 h-4 text-emerald-600" />
-                    <span>Sustained Audit & Executive Oversight</span>
-                  </div>
-                  <p className="text-[11px] text-slate-600 mt-1 leading-relaxed">
-                    Ongoing governance reporting for board audits, compliance regulators, and partners.
-                  </p>
-                </div>
+                    <div className="p-3.5 rounded-lg bg-slate-50 border border-slate-200">
+                      <div className="flex items-center gap-2 text-xs font-bold text-slate-900">
+                        <TrendingUp className="w-4 h-4 text-emerald-600" />
+                        <span>3. Continuous Protection</span>
+                      </div>
+                      <p className="text-[11px] text-slate-600 mt-1 leading-relaxed">
+                        Monitor, strengthen, and maintain cybersecurity defenses.
+                      </p>
+                    </div>
+                  </>
+                ) : currentService.id === 'iso-27001' ? (
+                  <>
+                    <div className="p-3.5 rounded-lg bg-slate-50 border border-slate-200">
+                      <div className="flex items-center gap-2 text-xs font-bold text-slate-900">
+                        <Layers className="w-4 h-4 text-blue-700" />
+                        <span>1. Gap Assessment</span>
+                      </div>
+                      <p className="text-[11px] text-slate-600 mt-1 leading-relaxed">
+                        Evaluate existing security practices against ISO 27001 requirements.
+                      </p>
+                    </div>
+
+                    <div className="p-3.5 rounded-lg bg-slate-50 border border-slate-200">
+                      <div className="flex items-center gap-2 text-xs font-bold text-slate-900">
+                        <Cpu className="w-4 h-4 text-orange-600" />
+                        <span>2. Documentation & Implementation</span>
+                      </div>
+                      <p className="text-[11px] text-slate-600 mt-1 leading-relaxed">
+                        Develop necessary policies, procedures, and security controls.
+                      </p>
+                    </div>
+
+                    <div className="p-3.5 rounded-lg bg-slate-50 border border-slate-200">
+                      <div className="flex items-center gap-2 text-xs font-bold text-slate-900">
+                        <TrendingUp className="w-4 h-4 text-emerald-600" />
+                        <span>3. Compliance & Certification Support</span>
+                      </div>
+                      <p className="text-[11px] text-slate-600 mt-1 leading-relaxed">
+                        Ensure audit readiness and guide the certification process.
+                      </p>
+                    </div>
+                  </>
+                ) : currentService.id === 'dpdpa-compliance' ? (
+                  <>
+                    <div className="p-3.5 rounded-lg bg-slate-50 border border-slate-200">
+                      <div className="flex items-center gap-2 text-xs font-bold text-slate-900">
+                        <Layers className="w-4 h-4 text-blue-700" />
+                        <span>1. Privacy Assessment</span>
+                      </div>
+                      <p className="text-[11px] text-slate-600 mt-1 leading-relaxed">
+                        Identify personal data risks and compliance gaps.
+                      </p>
+                    </div>
+
+                    <div className="p-3.5 rounded-lg bg-slate-50 border border-slate-200">
+                      <div className="flex items-center gap-2 text-xs font-bold text-slate-900">
+                        <Cpu className="w-4 h-4 text-orange-600" />
+                        <span>2. Policy & Implementation</span>
+                      </div>
+                      <p className="text-[11px] text-slate-600 mt-1 leading-relaxed">
+                        Develop privacy policies and data protection practices.
+                      </p>
+                    </div>
+
+                    <div className="p-3.5 rounded-lg bg-slate-50 border border-slate-200">
+                      <div className="flex items-center gap-2 text-xs font-bold text-slate-900">
+                        <TrendingUp className="w-4 h-4 text-emerald-600" />
+                        <span>3. Compliance & Monitoring</span>
+                      </div>
+                      <p className="text-[11px] text-slate-600 mt-1 leading-relaxed">
+                        Ensure DPDPA compliance through continuous monitoring and audits.
+                      </p>
+                    </div>
+                  </>
+                ) : (
+                  <>
+                    <div className="p-3.5 rounded-lg bg-slate-50 border border-slate-200">
+                      <div className="flex items-center gap-2 text-xs font-bold text-slate-900">
+                        <Layers className="w-4 h-4 text-blue-700" />
+                        <span>Assessment & Analysis</span>
+                      </div>
+                      <p className="text-[11px] text-slate-600 mt-1 leading-relaxed">
+                        Identify IT challenges and business needs.
+                      </p>
+                    </div>
+
+                    <div className="p-3.5 rounded-lg bg-slate-50 border border-slate-200">
+                      <div className="flex items-center gap-2 text-xs font-bold text-slate-900">
+                        <Cpu className="w-4 h-4 text-orange-600" />
+                        <span>Strategy & Planning</span>
+                      </div>
+                      <p className="text-[11px] text-slate-600 mt-1 leading-relaxed">
+                        Develop effective technology solutions.
+                      </p>
+                    </div>
+
+                    <div className="p-3.5 rounded-lg bg-slate-50 border border-slate-200">
+                      <div className="flex items-center gap-2 text-xs font-bold text-slate-900">
+                        <TrendingUp className="w-4 h-4 text-emerald-600" />
+                        <span>Implementation & Optimization</span>
+                      </div>
+                      <p className="text-[11px] text-slate-600 mt-1 leading-relaxed">
+                        Improve performance and IT efficiency.
+                      </p>
+                    </div>
+                  </>
+                )}
               </div>
             </div>
           </div>
@@ -224,17 +326,17 @@ export function ServicesView({ initialServiceId, onNavigateContact }: ServicesVi
             
             {/* Left: Benefits */}
             {(activeSubView === 'both' || activeSubView === 'benefits') && (
-              <div className={`bg-white rounded-2xl p-6 sm:p-8 border border-slate-200 shadow-sm flex flex-col justify-between ${activeSubView === 'benefits' ? 'lg:col-span-2' : ''}`}>
+              <div className={`bg-gradient-to-r from-[#1b3ba3] via-[#1a3ba7] to-[#1a3bab] rounded-2xl p-6 sm:p-8 border border-blue-400/40 shadow-sm flex flex-col justify-between ${activeSubView === 'benefits' ? 'lg:col-span-2' : ''}`}>
                 <div>
-                  <div className="flex items-center gap-3 pb-4 mb-6 border-b border-slate-200">
+                  <div className="flex items-center gap-3 pb-4 mb-6 border-b border-blue-300/40">
                     <div className="w-8 h-8 rounded-lg bg-orange-50 border border-orange-200 flex items-center justify-center">
                       <TrendingUp className="w-4 h-4 text-orange-600" />
                     </div>
                     <div>
-                      <h4 className="text-base font-bold text-slate-900 font-mono uppercase tracking-wide">
+                      <h4 className="text-base font-bold text-white font-mono uppercase tracking-wide">
                         Strategic Benefits
                       </h4>
-                      <p className="text-xs text-slate-500">Measurable return on investment and agility</p>
+                      <p className="text-xs text-blue-100">Measurable return on investment and agility</p>
                     </div>
                   </div>
 
@@ -253,7 +355,7 @@ export function ServicesView({ initialServiceId, onNavigateContact }: ServicesVi
                   </div>
                 </div>
 
-                <div className="mt-6 pt-4 border-t border-slate-100 text-xs text-slate-400">
+                <div className="mt-6 pt-4 border-t border-blue-300/40 text-xs text-blue-100">
                   * Benchmarked against leading global enterprise frameworks and Indian compliance benchmarks.
                 </div>
               </div>
@@ -261,17 +363,17 @@ export function ServicesView({ initialServiceId, onNavigateContact }: ServicesVi
 
             {/* Right: Delivery */}
             {(activeSubView === 'both' || activeSubView === 'delivery') && (
-              <div className={`bg-white rounded-2xl p-6 sm:p-8 border border-slate-200 shadow-sm flex flex-col justify-between ${activeSubView === 'delivery' ? 'lg:col-span-2' : ''}`}>
+              <div className={`bg-gradient-to-r from-[#1b3ba3] via-[#1a3ba7] to-[#1a3bab] rounded-2xl p-6 sm:p-8 border border-blue-400/40 shadow-sm flex flex-col justify-between ${activeSubView === 'delivery' ? 'lg:col-span-2' : ''}`}>
                 <div>
-                  <div className="flex items-center gap-3 pb-4 mb-6 border-b border-slate-200">
+                  <div className="flex items-center gap-3 pb-4 mb-6 border-b border-blue-300/40">
                     <div className="w-8 h-8 rounded-lg bg-blue-50 border border-blue-200 flex items-center justify-center">
                       <Layers className="w-4 h-4 text-blue-700" />
                     </div>
                     <div>
-                      <h4 className="text-base font-bold text-slate-900 font-mono uppercase tracking-wide">
+                      <h4 className="text-base font-bold text-white font-mono uppercase tracking-wide">
                         Advisory Delivery
                       </h4>
-                      <p className="text-xs text-slate-500">Actionable execution modules & governance</p>
+                      <p className="text-xs text-blue-100">Actionable execution modules & governance</p>
                     </div>
                   </div>
 
@@ -292,7 +394,7 @@ export function ServicesView({ initialServiceId, onNavigateContact }: ServicesVi
                   </div>
                 </div>
 
-                <div className="mt-6 pt-4 border-t border-slate-100 text-xs text-slate-400">
+                <div className="mt-6 pt-4 border-t border-blue-300/40 text-xs text-blue-100">
                   Comprehensive audit dossiers and executive summaries provided at each milestone.
                 </div>
               </div>
@@ -300,7 +402,7 @@ export function ServicesView({ initialServiceId, onNavigateContact }: ServicesVi
           </div>
         </div>
 
-        {/* Section: Why [Service] Matters (4 White Pillars) */}
+        {/* Section: Why [Service] Matters */}
         <div className="mt-20">
           <div className="text-center max-w-2xl mx-auto mb-10">
             <h3 className="text-2xl sm:text-3xl font-extrabold text-slate-900 tracking-tight">
@@ -311,14 +413,20 @@ export function ServicesView({ initialServiceId, onNavigateContact }: ServicesVi
             </p>
           </div>
 
-          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
+          <div
+            className={
+              currentService.whyItMatters.length === 3
+                ? 'grid grid-cols-1 sm:grid-cols-3 gap-6 max-w-5xl mx-auto'
+                : 'grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6'
+            }
+          >
             {currentService.whyItMatters.map((pillar, idx) => (
               <div
                 key={idx}
                 className="bg-white p-6 rounded-2xl border border-slate-200 shadow-sm hover:shadow-md hover:border-blue-400 transition-all group flex flex-col justify-between"
               >
                 <div>
-                  <div className="w-10 h-10 rounded-xl bg-blue-50 border border-blue-200 flex items-center justify-center text-blue-700 mb-4 group-hover:scale-110 transition-transform">
+                  <div className="w-10 h-10 mx-auto rounded-xl bg-blue-50 border border-blue-200 flex items-center justify-center text-blue-700 mb-4 group-hover:scale-110 transition-transform">
                     <span className="text-sm font-mono font-bold text-orange-600">0{idx + 1}</span>
                   </div>
                   <h4 className="text-sm font-bold text-slate-900 leading-snug group-hover:text-blue-700 transition-colors">
@@ -345,10 +453,20 @@ export function ServicesView({ initialServiceId, onNavigateContact }: ServicesVi
               <h3 className="text-2xl sm:text-3xl font-black text-white tracking-tight">
                 {currentService.id === 'cyber-security'
                   ? 'Stay One Step Ahead of Cyber Threats'
-                  : 'Transforming businesses through strategic IT Advisory'}
+                  : currentService.id === 'iso-27001'
+                    ? 'Building Trust Through ISO 27001 Compliance'
+                    : currentService.id === 'dpdpa-compliance'
+                      ? 'Building Trust Through Responsible Data Protection'
+                      : 'Transforming businesses through strategic IT Advisory'}
               </h3>
-              <p className="text-sm text-blue-100 max-w-xl font-medium leading-relaxed">
-                Protect your business with cutting-edge cybersecurity solutions designed to identify vulnerabilities, mitigate risks, and safeguard your data from evolving digital threats.
+              <p className="text-sm text-blue-100 max-w-3xl font-medium leading-relaxed">
+                {currentService.id === 'cyber-security'
+                  ? 'Protect your business with cutting-edge cybersecurity solutions designed to identify vulnerabilities and mitigate risks.'
+                  : currentService.id === 'iso-27001'
+                    ? 'Strengthen your information security with ISO 27001 documentation and consultancy services designed to establish robust security policies, manage information risks, ensure regulatory compliance, and build a secure and resilient business environment.'
+                    : currentService.id === 'dpdpa-compliance'
+                      ? 'Protect your business with comprehensive DPDPA compliance consultancy services designed to strengthen data privacy, safeguard personal information, establish effective privacy practices, and ensure compliance with India\'s Digital Personal Data Protection Act.'
+                      : 'Empower your business with strategic IT advisory services designed to optimize technology infrastructure, streamline operations, enhance efficiency, and drive sustainable digital transformation.'}
               </p>
             </div>
 
